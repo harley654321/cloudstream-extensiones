@@ -17,8 +17,8 @@
       "hash": "c32a3f8a55bcf7857880f252f4b3adc7dfd582676329fca635a217d316ccfe89"
     },
     "FoxResolvedores": {
-      "version": 13,
-      "hash": "c06e791f336b2db44bfd4270a1cec2119dcca0899e82bce478967fd31dae0f18"
+      "version": 14,
+      "hash": "18f55df0ac9b9b5784ad1848ed59b241b7002bf0cd6b5dfb6851703ef7efdabc"
     },
     "Monoschinos": {
       "version": 11,
@@ -39,6 +39,14 @@
     "TioDonghua": {
       "version": 1,
       "hash": "87ee0cae3cf8981d50f7ebba08a2fa25caf95066ef392d95e264af1bff24d7fb"
+    },
+    "HentaiLA": {
+      "version": 1,
+      "hash": "4db8f4d77dcec74bfd69392fa5de0a63e69148dfc9565818d2b11e5bd7264424"
+    },
+    "HentaiTK": {
+      "version": 1,
+      "hash": "b65b183fdbea2a228b5eab088107f8b931fda3bd6ea315fe989cd76e1d74d18a"
     }
   }
 }

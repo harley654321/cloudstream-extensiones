@@ -82,10 +82,10 @@
     "name": "DonghuaLife"
   },
   {
-    "fileHash": "sha256-7f2ed18f7d8763355be078ba84d19893a13300cc7ae94bdf56dd18d811555868",
+    "fileHash": "sha256-0cf9c713652a970d51301b1f53b1faaa7811f78c948eb4547d997277d588d12f",
     "apiVersion": 1,
     "repositoryUrl": "https://github.com/harley654321/cloudstream-extensiones",
-    "fileSize": 29112,
+    "fileSize": 30736,
     "status": 1,
     "language": "es",
     "authors": [
@@ -95,11 +95,49 @@
       "Movie",
       "TvSeries"
     ],
-    "version": 13,
+    "version": 14,
     "internalName": "FoxResolvedores",
     "description": "Fox Resolvedores: reproductores que CloudStream no trae de serie (Uqload .vc y la familia Byse). Complementa a la app, no la sustituye",
-    "url": "https://raw.githubusercontent.com/harley654321/cloudstream-extensiones/main/compiladas/FoxResolvedores-v13.cs3",
+    "url": "https://raw.githubusercontent.com/harley654321/cloudstream-extensiones/main/compiladas/FoxResolvedores-v14.cs3",
     "name": "FoxResolvedores"
+  },
+  {
+    "fileHash": "sha256-649ee225935de7f698bdcfda39ebaaed3b3c65aacdf4c33d2384ba13506a33af",
+    "apiVersion": 1,
+    "repositoryUrl": "https://github.com/harley654321/cloudstream-extensiones",
+    "fileSize": 19480,
+    "status": 1,
+    "language": "es",
+    "authors": [
+      "harley654321"
+    ],
+    "tvTypes": [
+      "NSFW"
+    ],
+    "version": 1,
+    "internalName": "HentaiLA",
+    "description": "HentaiLA: catalogo de hentai en espanol con paginacion real, generos, buscador, fichas con episodios y reproductor propio en HLS",
+    "url": "https://raw.githubusercontent.com/harley654321/cloudstream-extensiones/main/compiladas/HentaiLA-v1.cs3",
+    "name": "HentaiLA"
+  },
+  {
+    "fileHash": "sha256-7f7420d08e531958b14a1c4d2123557aec42436ea193739cd2efa667ffdb014c",
+    "apiVersion": 1,
+    "repositoryUrl": "https://github.com/harley654321/cloudstream-extensiones",
+    "fileSize": 17445,
+    "status": 1,
+    "language": "es",
+    "authors": [
+      "harley654321"
+    ],
+    "tvTypes": [
+      "NSFW"
+    ],
+    "version": 1,
+    "internalName": "HentaiTK",
+    "description": "HentaiTK: hentai subtitulado al espanol con catalogo paginado, estrenos por ano, generos, buscador y reproductor Vidara",
+    "url": "https://raw.githubusercontent.com/harley654321/cloudstream-extensiones/main/compiladas/HentaiTK-v1.cs3",
+    "name": "HentaiTK"
   },
   {
     "fileHash": "sha256-442f20425e5ac5c6de871ab72c9bb6f8fafb4b436e85e6740f1978bc6c9cf21b",

@@ -1,8 +1,8 @@
 {
   "repo": "https://github.com/harley654321/cloudstream-extensiones",
-  "generado": "2026-12-14T02:54:43Z",
+  "generado": "2026-12-14T03:05:43Z",
   "api": "CloudStream 4.9.1",
-  "total": 10,
+  "total": 12,
   "extensiones": [
     {
       "nombre": "AnimeAV1",
@@ -81,7 +81,7 @@
     {
       "nombre": "FoxResolvedores",
       "interno": "FoxResolvedores",
-      "version": 13,
+      "version": 14,
       "status": 1,
       "autores": [
         "harley654321"
@@ -92,9 +92,43 @@
         "Movie",
         "TvSeries"
       ],
-      "bytes": 29112,
-      "hash": "sha256-7f2ed18f7d8763355be078ba84d19893a13300cc7ae94bdf56dd18d811555868",
-      "url": "https://raw.githubusercontent.com/harley654321/cloudstream-extensiones/main/compiladas/FoxResolvedores-v13.cs3"
+      "bytes": 30736,
+      "hash": "sha256-0cf9c713652a970d51301b1f53b1faaa7811f78c948eb4547d997277d588d12f",
+      "url": "https://raw.githubusercontent.com/harley654321/cloudstream-extensiones/main/compiladas/FoxResolvedores-v14.cs3"
+    },
+    {
+      "nombre": "HentaiLA",
+      "interno": "HentaiLA",
+      "version": 1,
+      "status": 1,
+      "autores": [
+        "harley654321"
+      ],
+      "descripcion": "HentaiLA: catalogo de hentai en espanol con paginacion real, generos, buscador, fichas con episodios y reproductor propio en HLS",
+      "idioma": "es",
+      "tipos": [
+        "NSFW"
+      ],
+      "bytes": 19480,
+      "hash": "sha256-649ee225935de7f698bdcfda39ebaaed3b3c65aacdf4c33d2384ba13506a33af",
+      "url": "https://raw.githubusercontent.com/harley654321/cloudstream-extensiones/main/compiladas/HentaiLA-v1.cs3"
+    },
+    {
+      "nombre": "HentaiTK",
+      "interno": "HentaiTK",
+      "version": 1,
+      "status": 1,
+      "autores": [
+        "harley654321"
+      ],
+      "descripcion": "HentaiTK: hentai subtitulado al espanol con catalogo paginado, estrenos por ano, generos, buscador y reproductor Vidara",
+      "idioma": "es",
+      "tipos": [
+        "NSFW"
+      ],
+      "bytes": 17445,
+      "hash": "sha256-7f7420d08e531958b14a1c4d2123557aec42436ea193739cd2efa667ffdb014c",
+      "url": "https://raw.githubusercontent.com/harley654321/cloudstream-extensiones/main/compiladas/HentaiTK-v1.cs3"
     },
     {
       "nombre": "Monoschinos",
