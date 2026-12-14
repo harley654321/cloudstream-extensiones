@@ -82,10 +82,10 @@
     "name": "DonghuaLife"
   },
   {
-    "fileHash": "sha256-0a52dddad2785ff3873261a4c126c3f7afb3c202ca05cd3bda1063107ca9d015",
+    "fileHash": "sha256-7f2ed18f7d8763355be078ba84d19893a13300cc7ae94bdf56dd18d811555868",
     "apiVersion": 1,
     "repositoryUrl": "https://github.com/harley654321/cloudstream-extensiones",
-    "fileSize": 24882,
+    "fileSize": 29112,
     "status": 1,
     "language": "es",
     "authors": [
@@ -95,10 +95,10 @@
       "Movie",
       "TvSeries"
     ],
-    "version": 12,
+    "version": 13,
     "internalName": "FoxResolvedores",
     "description": "Fox Resolvedores: reproductores que CloudStream no trae de serie (Uqload .vc y la familia Byse). Complementa a la app, no la sustituye",
-    "url": "https://raw.githubusercontent.com/harley654321/cloudstream-extensiones/main/compiladas/FoxResolvedores-v12.cs3",
+    "url": "https://raw.githubusercontent.com/harley654321/cloudstream-extensiones/main/compiladas/FoxResolvedores-v13.cs3",
     "name": "FoxResolvedores"
   },
   {
@@ -182,5 +182,26 @@
     "description": "Series Donghua: donghua subtitulado en espanol. Catalogo completo con paginacion real, en emision, finalizados, buscador y todos los servidores de cada episodio (Dailymotion, OK.ru, VOE, Filemoon, Rumble)",
     "url": "https://raw.githubusercontent.com/harley654321/cloudstream-extensiones/main/compiladas/SeriesDonghua-v6.cs3",
     "name": "SeriesDonghua"
+  },
+  {
+    "fileHash": "sha256-3abd0ad22ef59aa192446f39b84c2351fbd7f566c90fcbee0d90cd7917903071",
+    "apiVersion": 1,
+    "repositoryUrl": "https://github.com/harley654321/cloudstream-extensiones",
+    "fileSize": 17586,
+    "status": 1,
+    "language": "es",
+    "authors": [
+      "harley654321"
+    ],
+    "tvTypes": [
+      "Anime",
+      "AnimeMovie",
+      "OVA"
+    ],
+    "version": 1,
+    "internalName": "TioDonghua",
+    "description": "Tio Donghua: donghuas y animes chinos subtitulados al espanol. Catalogo con paginacion real, en emision, finalizados, buscador y todos los servidores de cada episodio (Byse, VidHide, VOE, Vidara, Rumble, Dailymotion, OK.ru)",
+    "url": "https://raw.githubusercontent.com/harley654321/cloudstream-extensiones/main/compiladas/TioDonghua-v1.cs3",
+    "name": "TioDonghua"
   }
 ]

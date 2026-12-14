@@ -1,8 +1,8 @@
 {
   "repo": "https://github.com/harley654321/cloudstream-extensiones",
-  "generado": "2026-11-11T19:07:51Z",
+  "generado": "2026-12-14T02:54:43Z",
   "api": "CloudStream 4.9.1",
-  "total": 9,
+  "total": 10,
   "extensiones": [
     {
       "nombre": "AnimeAV1",
@@ -81,7 +81,7 @@
     {
       "nombre": "FoxResolvedores",
       "interno": "FoxResolvedores",
-      "version": 12,
+      "version": 13,
       "status": 1,
       "autores": [
         "harley654321"
@@ -92,9 +92,9 @@
         "Movie",
         "TvSeries"
       ],
-      "bytes": 24882,
-      "hash": "sha256-0a52dddad2785ff3873261a4c126c3f7afb3c202ca05cd3bda1063107ca9d015",
-      "url": "https://raw.githubusercontent.com/harley654321/cloudstream-extensiones/main/compiladas/FoxResolvedores-v12.cs3"
+      "bytes": 29112,
+      "hash": "sha256-7f2ed18f7d8763355be078ba84d19893a13300cc7ae94bdf56dd18d811555868",
+      "url": "https://raw.githubusercontent.com/harley654321/cloudstream-extensiones/main/compiladas/FoxResolvedores-v13.cs3"
     },
     {
       "nombre": "Monoschinos",
@@ -169,6 +169,25 @@
       "bytes": 25673,
       "hash": "sha256-c713388ba80ad2653882aec5e9492835523a5bd610df23005877e06dd2764bde",
       "url": "https://raw.githubusercontent.com/harley654321/cloudstream-extensiones/main/compiladas/SeriesDonghua-v6.cs3"
+    },
+    {
+      "nombre": "TioDonghua",
+      "interno": "TioDonghua",
+      "version": 1,
+      "status": 1,
+      "autores": [
+        "harley654321"
+      ],
+      "descripcion": "Tio Donghua: donghuas y animes chinos subtitulados al espanol. Catalogo con paginacion real, en emision, finalizados, buscador y todos los servidores de cada episodio (Byse, VidHide, VOE, Vidara, Rumble, Dailymotion, OK.ru)",
+      "idioma": "es",
+      "tipos": [
+        "Anime",
+        "AnimeMovie",
+        "OVA"
+      ],
+      "bytes": 17586,
+      "hash": "sha256-3abd0ad22ef59aa192446f39b84c2351fbd7f566c90fcbee0d90cd7917903071",
+      "url": "https://raw.githubusercontent.com/harley654321/cloudstream-extensiones/main/compiladas/TioDonghua-v1.cs3"
     }
   ]
 }

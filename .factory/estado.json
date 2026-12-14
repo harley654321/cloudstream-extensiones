@@ -17,8 +17,8 @@
       "hash": "c32a3f8a55bcf7857880f252f4b3adc7dfd582676329fca635a217d316ccfe89"
     },
     "FoxResolvedores": {
-      "version": 12,
-      "hash": "4eb6f675284d0a9ee5f2f9b2a424159977b78407f44a72241b7bf5f4598f192a"
+      "version": 13,
+      "hash": "c06e791f336b2db44bfd4270a1cec2119dcca0899e82bce478967fd31dae0f18"
     },
     "Monoschinos": {
       "version": 11,
@@ -35,6 +35,10 @@
     "DonghuaLife": {
       "version": 4,
       "hash": "183c91496a723e88e287e7b129c45f336753e4c7724618a5d00f7600ea93964e"
+    },
+    "TioDonghua": {
+      "version": 1,
+      "hash": "87ee0cae3cf8981d50f7ebba08a2fa25caf95066ef392d95e264af1bff24d7fb"
     }
   }
 }
