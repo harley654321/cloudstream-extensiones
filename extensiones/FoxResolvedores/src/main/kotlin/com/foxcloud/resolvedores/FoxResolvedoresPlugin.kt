@@ -22,5 +22,10 @@ class FoxResolvedoresPlugin : BasePlugin() {
         registerExtractorAPI(ByseFox("https://bysekoze.com"))
         registerExtractorAPI(ByseFox("https://bysezoxexe.com"))
         registerExtractorAPI(ByseFox("https://byselapuix.com"))
+        // VidHide con dominio rotatorio: el extractor de la app solo conoce su
+        // lista de dominios, asi que los nuevos se resuelven aqui.
+        registerExtractorAPI(VidHideFox("https://morencius.com"))
+        // Streamp2p: el embed canjea su codigo en una API y devuelve el video.
+        registerExtractorAPI(Streamp2pFox())
     }
 }

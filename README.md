@@ -19,8 +19,15 @@ Ese `repo.json` apunta a `compiladas/plugins.json`, que es la lista que lee la a
 ```
 extensiones/            codigo fuente: una carpeta por extension
   PlantillaProvider/      (nombre de carpeta = nombre interno del plugin)
-  AnimeAV1/               extension de animeav1.com (ver docs/ANIMEAV1.md)
-  Cinecalidad/            extension de cinecalidad.am (ver docs/CINECALIDAD.md)
+  AnimeAV1/               animeav1.com      (docs/ANIMEAV1.md)
+  Cinecalidad/            cinecalidad.am    (docs/CINECALIDAD.md)
+  Cineplus123/            cineplus123
+  Monoschinos/            monoschinos.st
+  MundoDonghua/           mundodonghua.com
+  SeriesDonghua/          seriesdonghua.com (docs/SERIESDONGHUA.md)
+  DonghuaLife/            donghualife.com   (docs/DONGHUALIFE.md)
+  TioDonghua/             tiodonghua.com    (docs/TIODONGHUA.md)
+  FoxResolvedores/        solo resolvedores (Byse, OK.ru, Rumble, VidHide, Streamp2p)
 compiladas/             lo que publica la fabrica (no se toca a mano)
   PlantillaProvider-v3.cs3  plugin compilado (la version va en el nombre: cada
   AnimeAV1-v7.cs3           publicacion estrena URL y el CDN no sirve cache vieja)
@@ -64,6 +71,7 @@ python3 scripts/fabrica.py publicar
 - [docs/CREAR-EXTENSION.md](docs/CREAR-EXTENSION.md): escribir un proveedor paso a paso.
 - [docs/REFERENCIA-API-491.md](docs/REFERENCIA-API-491.md): API de CloudStream 4.9.1.
 - [docs/PUBLICAR-Y-USAR.md](docs/PUBLICAR-Y-USAR.md): instalar y verificar en el telefono.
+- [docs/TIODONGHUA.md](docs/TIODONGHUA.md): mapa de tiodonghua.com y sus servidores.
 - [docs/INVESTIGACION.md](docs/INVESTIGACION.md): fuentes oficiales y hallazgos verificados.
 
 ## Aviso
