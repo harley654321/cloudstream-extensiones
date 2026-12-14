@@ -27,6 +27,8 @@ extensiones/            codigo fuente: una carpeta por extension
   SeriesDonghua/          seriesdonghua.com (docs/SERIESDONGHUA.md)
   DonghuaLife/            donghualife.com   (docs/DONGHUALIFE.md)
   TioDonghua/             tiodonghua.com    (docs/TIODONGHUA.md)
+  HentaiTK/               hentaitk.net      (docs/HENTAITK.md)
+  HentaiLA/               hentaila.com      (docs/HENTAILA.md)
   FoxResolvedores/        solo resolvedores (Byse, OK.ru, Rumble, VidHide, Streamp2p)
 compiladas/             lo que publica la fabrica (no se toca a mano)
   PlantillaProvider-v3.cs3  plugin compilado (la version va en el nombre: cada

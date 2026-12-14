@@ -27,5 +27,7 @@ class FoxResolvedoresPlugin : BasePlugin() {
         registerExtractorAPI(VidHideFox("https://morencius.com"))
         // Streamp2p: el embed canjea su codigo en una API y devuelve el video.
         registerExtractorAPI(Streamp2pFox())
+        // Dotanborito: el reproductor de HentaiLA. El HLS sale del hash del embed.
+        registerExtractorAPI(DotanboritoFox())
     }
 }
