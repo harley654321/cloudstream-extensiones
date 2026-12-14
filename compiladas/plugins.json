@@ -161,10 +161,10 @@
     "name": "Monoschinos"
   },
   {
-    "fileHash": "sha256-97d83fdd8c2466d53698296b5b9c047781fef99ff27a09419e06578aadc4ab31",
+    "fileHash": "sha256-6f0249e24db7cc6a277cc368c7c43d85ee2869b94cb6e1f677c109996cadc20c",
     "apiVersion": 1,
     "repositoryUrl": "https://github.com/harley654321/cloudstream-extensiones",
-    "fileSize": 22148,
+    "fileSize": 22150,
     "status": 1,
     "language": "es",
     "authors": [
@@ -175,10 +175,10 @@
       "AnimeMovie",
       "OVA"
     ],
-    "version": 16,
+    "version": 17,
     "internalName": "MundoDonghua",
     "description": "Mundo Donghua: animacion china en espanol. En emision, finalizados, recopilados y catalogo con paginacion real, buscador y todos los servidores de cada episodio",
-    "url": "https://raw.githubusercontent.com/harley654321/cloudstream-extensiones/main/compiladas/MundoDonghua-v16.cs3",
+    "url": "https://raw.githubusercontent.com/harley654321/cloudstream-extensiones/main/compiladas/MundoDonghua-v17.cs3",
     "name": "MundoDonghua"
   },
   {
