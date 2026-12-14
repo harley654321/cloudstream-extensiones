@@ -31,7 +31,10 @@ import java.net.URLEncoder
  * Lo que hay que saber del sitio:
  * - Listas con ?page=N (catalogo, finalizados, ultimos episodios). En emision y
  *   recopilados solo tienen la primera pagina.
- * - Buscador por /?s=<texto>. Devuelve obras y tambien tarjetas de episodio.
+ * - Buscador por /busquedas/<texto>. El viejo /?s= ya no busca: devuelve la
+ *   portada (comprobado con "doupo", "swallowed" y una cadena sin sentido, las
+ *   tres devuelven exactamente el mismo HTML). El formulario del sitio apunta a
+ *   /busquedas/ y su JS navega a /busquedas/<texto>, que si filtra.
  * - Ficha /donghua/<slug> con los episodios ya en el HTML (.md-episode-item,
  *   data-ep), sin paginacion y en orden descendente.
  * - Los reproductores NO vienen en un iframe: cada episodio trae cuatro bloques
@@ -130,7 +133,7 @@ class MundoDonghuaProvider : MainAPI() {
 
     override suspend fun search(query: String): List<SearchResponse>? {
         val buscado = URLEncoder.encode(query, "UTF-8")
-        val doc = documento("$mainUrl/?s=$buscado") ?: return emptyList()
+        val doc = documento("$mainUrl/busquedas/$buscado") ?: return emptyList()
         return doc.tarjetas()
     }
 
