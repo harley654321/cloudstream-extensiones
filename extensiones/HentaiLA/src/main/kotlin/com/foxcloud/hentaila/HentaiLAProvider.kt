@@ -82,11 +82,11 @@ class HentaiLAProvider : MainAPI() {
         const val REINTENTOS = 3
         const val TOTAL_MS = 18_000L
 
-        /** Hosts de video que si valen. La publicidad del sitio se queda fuera. */
-        val HOSTS = listOf(
-            "dotanborito", "vidara", "voe.sx", "streamtape", "streamwish", "filemoon",
-            "byse", "morencius", "vidhide", "dood", "ok.ru", "rumble", "dailymotion",
-            "embedwish", "uqload", "mixdrop", "luluvdo", "vidoza", "streamsb"
+        /** Publicidad del sitio. Todo iframe que no sea de aqui se entrega. */
+        val ANUNCIOS = listOf(
+            "adtng", "realsrv", "tsyndicate", "googletagmanager", "googlesyndication",
+            "doubleclick", "cloudfront", "facebook", "adsterra", "popads",
+            "exoclick", "juicyads", "jwpcdn"
         )
     }
 
@@ -111,10 +111,14 @@ class HentaiLAProvider : MainAPI() {
         else -> mainUrl + "/" + url.trimStart('/')
     }
 
-    private fun esVideo(src: String): Boolean {
+    /**
+     * Se entrega cualquier iframe que no sea publicidad. Con una lista blanca
+     * de hosts se perdian servidores validos que el sitio añade con el tiempo.
+     */
+    private fun esAnuncio(src: String): Boolean {
         val limpio = src.lowercase()
-        if (limpio.isBlank() || limpio.startsWith("about:")) return false
-        return HOSTS.any { limpio.contains(it) }
+        if (limpio.isBlank() || !limpio.startsWith("http")) return true
+        return ANUNCIOS.any { limpio.contains(it) }
     }
 
     /** Sube desde el enlace hasta el bloque que tiene titulo y portada. */
@@ -252,7 +256,7 @@ class HentaiLAProvider : MainAPI() {
         val doc = documento(data) ?: return false
 
         val embeds = doc.select("iframe[src]").map { absoluto(it.attr("src")) }
-            .filter { esVideo(it) }
+            .filterNot { esAnuncio(it) }
             .distinct()
         if (embeds.isEmpty()) return false
 

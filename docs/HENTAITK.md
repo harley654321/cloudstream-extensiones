@@ -9,7 +9,8 @@ WordPress con tema de videotube. Todo llega dibujado en el HTML, sin JavaScript.
 
 | Zona | Direccion | Paginacion |
 |---|---|---|
-| Ultimos | `/hentais/page/N/` | 24 fichas, 70 paginas |
+| Recientes | `/` | una sola pagina (88 fichas) |
+| Hentais | `/hentais/page/N/` | 24 fichas, 70 paginas |
 | Categoria | `/categories/<slug>/page/N/` | si |
 | Buscador | `/?s=<texto>` | una pagina |
 | Ficha | `/video/<slug>/` | una sola obra |
@@ -29,8 +30,27 @@ Comprobado contra el sitio:
   extension filtra por host de video antes de llamar a los extractores.
 - El ano no viene en un campo propio: se lee de la categoria "Hentais 2026".
 
+## Dos trampas que costaron una version
+
+**1. La cache de LiteSpeed sirve la pagina equivocada.** La ficha de una obra
+responde con una pagina de resultados de busqueda ("Has buscado kyonyuu") y la
+busqueda responde con una ficha. Comprobado con Kyonyuu Princess Saimin Ova 1:
+la URL limpia no trae reproductor, y la misma URL con `?nc=<aleatorio>` si.
+Por eso **todas** las peticiones llevan un parametro anti-cache distinto.
+
+**2. No se puede filtrar con lista blanca de hosts.** El sitio cambia de
+servidor cada pocas semanas y reparte entre vidara.to, streamcash.to, vtbe.to,
+hqq.to/hqq.tv, sblona.com y lvturbo.com. Con lista blanca solo pasaba vidara y
+todo lo demas salia como "enlaces no encontrados". Ahora se descarta solo la
+publicidad (realsrv, mndsrv, adtng, cloudfront) y se entrega todo lo demas.
+
 ## Servidores
 
 | Servidor | Quien lo resuelve |
 |---|---|
 | Vidara (`vidara.to`) | extractor de la app |
+| Streamcash (`streamcash.to`) | extractor de la app |
+| Vtbe (`vtbe.to`) | extractor de la app |
+| Lvturbo (`lvturbo.com`) | extractor de la app |
+| Sblona (`sblona.com`) | extractor de la app |
+| HQQ (`hqq.to`, `hqq.tv`) | sin extractor en la app (pendiente) |

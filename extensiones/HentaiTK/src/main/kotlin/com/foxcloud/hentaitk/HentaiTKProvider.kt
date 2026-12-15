@@ -22,7 +22,6 @@ import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.withTimeoutOrNull
 import org.jsoup.Jsoup
 import org.jsoup.nodes.Document
-import org.jsoup.nodes.Element
 
 /**
  * HentaiTK (hentaitk.net): hentai subtitulado al espanol.
@@ -31,21 +30,28 @@ import org.jsoup.nodes.Element
  * - Es WordPress con un tema de videotube. Las listas llegan dibujadas en el
  *   HTML, sin JavaScript: cada ficha es un article con su enlace /video/<slug>/
  *   y su imagen con carga diferida (data-src).
- * - Catalogo /hentais/page/N/ con 24 fichas por pagina y 70 paginas. La
- *   paginacion de WordPress marca la ultima con la ausencia de
- *   "a.next.page-numbers", asi que eso es lo que se mira.
- * - Cada categoria pagina igual: /categories/<slug>/page/N/. Se comprobo en
- *   hentais-2026 (50 enlaces por pagina) y hentai-sin-censura.
- * - Buscador de WordPress /?s=<texto>. Devuelve obras, no capitulos sueltos.
+ * - La portada es la lista de RECIENTES del sitio (88 fichas, la mas nueva
+ *   arriba) y no tiene paginacion propia: /page/2/ devuelve exactamente la misma
+ *   lista que la portada. El catalogo paginado de verdad es /hentais/page/N/,
+ *   con 24 fichas por pagina y 70 paginas.
+ * - Cada categoria pagina igual: /categories/<slug>/page/N/.
+ * - Buscador de WordPress /?s=<texto>, con 50 resultados por pagina.
+ * - IMPORTANTE: el sitio cachea con LiteSpeed y esa cache devuelve la pagina
+ *   equivocada muy a menudo (la ficha de una obra responde con una pagina de
+ *   resultados de busqueda, y al reves). Por eso TODAS las peticiones llevan un
+ *   parametro anti-cache: con el, la ficha de Kyonyuu Princess Saimin carga su
+ *   reproductor en vez de "Has buscado kyonyuu".
  * - Cada /video/<slug>/ es UNA obra (una OVA, un episodio suelto). No hay
  *   fichas con lista de episodios: la serie se reparte en varias fichas
  *   (OVA 1, OVA 2...), asi que cada una se abre como pelicula.
- * - Reproductor: un unico iframe a vidara.to dentro de .player-wrap. Los demas
- *   iframes de la pagina son publicidad (realsrv, mndsrv, adtng), por eso se
- *   filtra por host de video antes de llamar a los extractores.
+ * - Reproductores: la ficha lleva los servidores en iframes sueltos dentro del
+ *   HTML (vidara.to, streamcash.to y otros). Los iframes de publicidad son de
+ *   realsrv, mndsrv, adtng y cloudfront. Aqui se descartan esos y se entrega
+ *   TODO lo demas: antes se filtraba con una lista blanca de hosts y por eso se
+ *   perdian servidores validos como streamcash.
  *
  * Aqui NO se resuelve ningun reproductor: se entregan las direcciones a la
- * lista global de extractores. Vidara lo resuelve la app.
+ * lista global de extractores. Vidara y Streamcash los resuelve la app.
  */
 class HentaiTKProvider : MainAPI() {
     override var mainUrl = "https://hentaitk.net"
@@ -59,12 +65,14 @@ class HentaiTKProvider : MainAPI() {
     private val cabeceras = mapOf(
         "User-Agent" to AGENTE,
         "Accept" to "text/html,application/xhtml+xml",
-        "Accept-Language" to "es-ES,es;q=0.9"
+        "Accept-Language" to "es-ES,es;q=0.9",
+        "Cache-Control" to "no-cache"
     )
 
-    /** Filas de la portada: el catalogo general y las categorias que el sitio enlaza. */
+    /** Filas de la portada: recientes tal cual salen en la web y el catalogo. */
     override val mainPage = mainPageOf(
-        "$mainUrl/hentais/page/" to "Últimos",
+        "$mainUrl/" to "Recientes",
+        "$mainUrl/hentais/page/" to "Hentais",
         "$mainUrl/categories/hentais-2026/page/" to "Estrenos 2026",
         "$mainUrl/categories/hentais-2027/page/" to "Hentais 2027",
         "$mainUrl/categories/hentai-sin-censura/page/" to "Sin censura",
@@ -76,21 +84,32 @@ class HentaiTKProvider : MainAPI() {
             "(KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36"
 
         const val REINTENTOS = 3
-        const val TOTAL_MS = 18_000L
+        const val TOTAL_MS = 20_000L
 
-        /** Hosts de video que si valen. La publicidad del sitio se queda fuera. */
-        val HOSTS = listOf(
-            "vidara", "voe.sx", "streamtape", "streamwish", "filemoon", "byse",
-            "morencius", "vidhide", "dood", "ok.ru", "rumble", "dailymotion",
-            "embedwish", "uqload", "mixdrop", "luluvdo", "vidoza", "streamsb"
+        /** Publicidad del sitio. Todo iframe que no sea de aqui se entrega. */
+        val ANUNCIOS = listOf(
+            "realsrv", "mndsrv", "adtng", "cloudfront", "googletagmanager",
+            "googlesyndication", "doubleclick", "tsyndicate", "jwpcdn",
+            "facebook", "adsterra", "popads", "exoclick", "juicyads"
         )
     }
 
     // ---------------------------------------------------------------- red
 
+    /**
+     * El sitio cachea con LiteSpeed y sirve la pagina equivocada: una ficha
+     * puede responder con la busqueda de su propio slug. Un parametro distinto
+     * en cada peticion salta esa cache.
+     */
+    private fun conAntiCache(url: String): String {
+        val marca = System.currentTimeMillis().toString() + (100..999).random()
+        val separador = if (url.contains("?")) "&" else "?"
+        return "$url${separador}nc=$marca"
+    }
+
     private suspend fun pedir(url: String, intentos: Int = REINTENTOS): String? {
         repeat(intentos) { intento ->
-            runCatching { return app.get(url, headers = cabeceras).text }
+            runCatching { return app.get(conAntiCache(url), headers = cabeceras).text }
             if (intento < intentos - 1) Thread.sleep(400L * (intento + 1))
         }
         return null
@@ -107,10 +126,11 @@ class HentaiTKProvider : MainAPI() {
         else -> mainUrl + "/" + url.trimStart('/')
     }
 
-    private fun esVideo(src: String): Boolean {
+    private fun esAnuncio(src: String): Boolean {
         val limpio = src.lowercase()
-        if (limpio.isBlank() || limpio.startsWith("about:")) return false
-        return HOSTS.any { limpio.contains(it) }
+        if (limpio.isBlank()) return true
+        if (!limpio.startsWith("http")) return true
+        return ANUNCIOS.any { limpio.contains(it) }
     }
 
     // ------------------------------------------------------------ tarjetas
@@ -144,7 +164,6 @@ class HentaiTKProvider : MainAPI() {
 
     private fun haySiguiente(doc: Document): Boolean {
         if (doc.selectFirst("a.next.page-numbers") != null) return true
-        // Sin marca de "siguiente", queda la comprobacion por numero de pagina.
         val mayor = doc.select("a[href]").mapNotNull { enlace ->
             Regex("""/page/(\d+)/""").find(enlace.attr("href"))?.groupValues?.get(1)?.toIntOrNull()
         }.maxOrNull() ?: 0
@@ -152,9 +171,13 @@ class HentaiTKProvider : MainAPI() {
     }
 
     override suspend fun getMainPage(page: Int, request: MainPageRequest): HomePageResponse {
-        val doc = documento(request.data + page) ?: return newHomePageResponse(request, emptyList(), false)
+        // La portada es una sola pagina de recientes; el resto de filas pagina.
+        val esPortada = request.data == "$mainUrl/"
+        val url = if (esPortada) request.data else request.data + page
+        val doc = documento(url) ?: return newHomePageResponse(request, emptyList(), false)
         val items = tarjetas(doc)
-        return newHomePageResponse(request, items, items.isNotEmpty() && haySiguiente(doc))
+        val sigue = items.isNotEmpty() && !esPortada && haySiguiente(doc)
+        return newHomePageResponse(request, items, sigue)
     }
 
     // ----------------------------------------------------------- buscador
@@ -169,6 +192,10 @@ class HentaiTKProvider : MainAPI() {
 
     override suspend fun load(url: String): LoadResponse? {
         val doc = documento(url) ?: return null
+
+        // Si aun asi llega una pagina de busqueda, no es una ficha: se descarta
+        // en vez de devolver una obra con datos de otra.
+        if (doc.selectFirst("body.search-results") != null) return null
 
         val titulo = doc.selectFirst("h1")?.text()?.trim()?.takeIf { it.isNotEmpty() }
             ?: doc.selectFirst("meta[property=og:title]")?.attr("content")?.trim()
@@ -205,8 +232,10 @@ class HentaiTKProvider : MainAPI() {
     ): Boolean {
         val doc = documento(data) ?: return false
 
+        // Todos los servidores de la ficha, sin lista blanca: lo unico que se
+        // descarta es la publicidad.
         val embeds = doc.select("iframe[src]").map { absoluto(it.attr("src")) }
-            .filter { esVideo(it) }
+            .filterNot { esAnuncio(it) }
             .distinct()
         if (embeds.isEmpty()) return false
 
