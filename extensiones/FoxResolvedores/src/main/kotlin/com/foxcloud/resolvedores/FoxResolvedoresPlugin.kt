@@ -29,5 +29,7 @@ class FoxResolvedoresPlugin : BasePlugin() {
         registerExtractorAPI(Streamp2pFox())
         // Dotanborito: el reproductor de HentaiLA. El HLS sale del hash del embed.
         registerExtractorAPI(DotanboritoFox())
+        // Lplaygo: servidor de HentaiTK. Es LuluStream con la fuente empaquetada.
+        registerExtractorAPI(LplaygoFox())
     }
 }

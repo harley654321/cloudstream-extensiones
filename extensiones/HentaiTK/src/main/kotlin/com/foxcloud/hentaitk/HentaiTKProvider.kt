@@ -84,7 +84,13 @@ class HentaiTKProvider : MainAPI() {
             "(KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36"
 
         const val REINTENTOS = 3
-        const val TOTAL_MS = 20_000L
+        const val TOTAL_MS = 25_000L
+
+        /** Tope de pestañas de servidor que se recorren por ficha. */
+        const val MAX_PESTANAS = 12
+
+        /** Aunque el HTML no anuncie pestañas, se prueban al menos estas. */
+        const val PESTANAS_MINIMAS = 6
 
         /** Publicidad del sitio. Todo iframe que no sea de aqui se entrega. */
         val ANUNCIOS = listOf(
@@ -224,6 +230,30 @@ class HentaiTKProvider : MainAPI() {
 
     // ------------------------------------------------------------ enlaces
 
+    /**
+     * El sitio reparte los servidores en PESTANAS: la ficha limpia solo trae el
+     * de la pestaña 1 y cada ?tape=N sirve un reproductor distinto (en Kyonyuu
+     * Princess Saimin son 5: streamcash, lplaygo, bysebuho, playmogo y
+     * morencius). La paginacion .post-tape del HTML dice cuantas hay cuando
+     * aparece; si no aparece se sondean igualmente las siguientes hasta que dos
+     * seguidas no aporten nada nuevo.
+     */
+    private fun pestanas(doc: Document): Int {
+        val maximo = Regex("""[?&]tape=(\d+)""").findAll(doc.html())
+            .mapNotNull { it.groupValues[1].toIntOrNull() }
+            .maxOrNull() ?: 1
+        return maximo.coerceIn(1, MAX_PESTANAS)
+    }
+
+    private fun servidoresDe(doc: Document, salida: MutableSet<String>): Int {
+        val antes = salida.size
+        doc.select("iframe[src]").forEach { marco ->
+            val src = absoluto(marco.attr("src"))
+            if (!esAnuncio(src)) salida.add(src)
+        }
+        return salida.size - antes
+    }
+
     override suspend fun loadLinks(
         data: String,
         isCasting: Boolean,
@@ -232,11 +262,21 @@ class HentaiTKProvider : MainAPI() {
     ): Boolean {
         val doc = documento(data) ?: return false
 
-        // Todos los servidores de la ficha, sin lista blanca: lo unico que se
-        // descarta es la publicidad.
-        val embeds = doc.select("iframe[src]").map { absoluto(it.attr("src")) }
-            .filterNot { esAnuncio(it) }
-            .distinct()
+        val embeds = linkedSetOf<String>()
+        servidoresDe(doc, embeds)
+
+        val declaradas = pestanas(doc)
+        val tope = maxOf(declaradas, PESTANAS_MINIMAS)
+        val separador = if (data.contains("?")) "&" else "?"
+        var vacias = 0
+        var n = 2
+        while (n <= tope && vacias < 2) {
+            val siguiente = documento("$data${separador}tape=$n")
+            val nuevos = siguiente?.let { servidoresDe(it, embeds) } ?: 0
+            vacias = if (nuevos == 0) vacias + 1 else 0
+            n++
+        }
+
         if (embeds.isEmpty()) return false
 
         val encontrado = AtomicBoolean(false)

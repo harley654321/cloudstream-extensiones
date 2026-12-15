@@ -44,13 +44,24 @@ hqq.to/hqq.tv, sblona.com y lvturbo.com. Con lista blanca solo pasaba vidara y
 todo lo demas salia como "enlaces no encontrados". Ahora se descarta solo la
 publicidad (realsrv, mndsrv, adtng, cloudfront) y se entrega todo lo demas.
 
-## Servidores
+## Los servidores van por PESTAÑAS
 
-| Servidor | Quien lo resuelve |
-|---|---|
-| Vidara (`vidara.to`) | extractor de la app |
-| Streamcash (`streamcash.to`) | extractor de la app |
-| Vtbe (`vtbe.to`) | extractor de la app |
-| Lvturbo (`lvturbo.com`) | extractor de la app |
-| Sblona (`sblona.com`) | extractor de la app |
-| HQQ (`hqq.to`, `hqq.tv`) | sin extractor en la app (pendiente) |
+La ficha limpia solo trae el reproductor de la primera pestaña. Cada `?tape=N`
+sirve un servidor distinto, y el propio HTML publica la paginacion `.post-tape`
+con cuantas hay. En Kyonyuu Princess Saimin Ova 1 son **5**:
+
+| Pestaña | Host | Quien lo resuelve |
+|---|---|---|
+| 1 | `streamcash.to` | Streamcash (nativo de la app) |
+| 2 | `lplaygo.com` | `LplaygoFox` (FoxResolvedores) |
+| 3 | `bysebuho.com` | ByseBuho (nativo de la app) |
+| 4 | `playmogo.com` | Playmogo (nativo de la app) |
+| 5 | `morencius.com` | `VidHideFox` (FoxResolvedores) |
+
+La extension pide la pestaña 1 y despues sondea `?tape=2..N` (minimo hasta 6,
+tope 12) hasta que dos seguidas no aporten nada nuevo, y entrega todos los
+servidores juntos. Antes solo leia la pestaña 1 y por eso salia un unico enlace.
+
+Otros hosts vistos en el sitio: `vidara.to` y `vtbe.to` (nativos), `sblona.com`
+(Sblona), `lvturbo.com` (Lvturbo). `hqq.to`/`hqq.tv` sigue sin extractor: su
+reproductor pide `/player/embed_player.php` con anti-bot.
