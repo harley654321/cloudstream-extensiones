@@ -63,21 +63,21 @@ class LplaygoFox(private val dominio: String = "https://lplaygo.com") : Extracto
         subtitleCallback: (SubtitleFile) -> Unit,
         callback: (ExtractorLink) -> Unit
     ) {
-        val remitente = referer ?: mainUrl
+        // El embed se pide con el Referer de la ficha, pero el HLS se sirve con
+        // el del propio Lplaygo.
+        val peticion = referer ?: mainUrl
         val pagina = runCatching {
-            app.get(url, headers = cabeceras, referer = remitente).text
+            app.get(url, headers = cabeceras, referer = peticion).text
         }.getOrNull() ?: return
 
-        val claro = desempaquetar(pagina) ?: return
-        val video = Regex("""file\s*:\s*["'](https?://[^"']+\.m3u8[^"']*)["']""")
-            .find(claro)?.groupValues?.get(1)
-            ?: Regex("""(https?://[^"'\s\\]+\.m3u8[^"'\s\\]*)""")
-                .find(claro)?.groupValues?.get(1)
+        val patron = Regex("""(https?://[^"'\s\\]+\.m3u8[^"'\s\\]*)""")
+        val video = patron.find(pagina)?.groupValues?.get(1)
+            ?: desempaquetar(pagina)?.let { patron.find(it)?.groupValues?.get(1) }
             ?: return
 
         callback(
             newExtractorLink(name, "Lplaygo", video, ExtractorLinkType.M3U8) {
-                this.referer = remitente
+                this.referer = mainUrl
                 this.quality = Qualities.Unknown.value
             }
         )

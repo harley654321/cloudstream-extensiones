@@ -54,14 +54,16 @@ con cuantas hay. En Kyonyuu Princess Saimin Ova 1 son **5**:
 |---|---|---|
 | 1 | `streamcash.to` | Streamcash (nativo de la app) |
 | 2 | `lplaygo.com` | `LplaygoFox` (FoxResolvedores) |
-| 3 | `bysebuho.com` | ByseBuho (nativo de la app) |
+| 3 | `bysebuho.com` | `ByseFox` (FoxResolvedores) |
 | 4 | `playmogo.com` | Playmogo (nativo de la app) |
 | 5 | `morencius.com` | `VidHideFox` (FoxResolvedores) |
 
-La extension pide la pestaña 1 y despues sondea `?tape=2..N` (minimo hasta 6,
-tope 12) hasta que dos seguidas no aporten nada nuevo, y entrega todos los
-servidores juntos. Antes solo leia la pestaña 1 y por eso salia un unico enlace.
+La extension pide la pestaña 1 y despues sondea `?tape=2..N` **en paralelo**
+(minimo hasta 6, tope 12), reintentando una vez la pestaña que vuelve vacia
+porque la cache devuelve la pagina de busqueda, y entrega todos los servidores
+juntos. Antes solo leia la pestaña 1; y antes de paralelizar eran 6 paginas de
+210 KB en serie, de ahi la espera larga.
 
 Otros hosts vistos en el sitio: `vidara.to` y `vtbe.to` (nativos), `sblona.com`
-(Sblona), `lvturbo.com` (Lvturbo). `hqq.to`/`hqq.tv` sigue sin extractor: su
+(Sblona), `lvturbo.com` (Lvturbo), `dood.ws` (DoodStream nativo). `hqq.to`/`hqq.tv` sigue sin extractor: su
 reproductor pide `/player/embed_player.php` con anti-bot.

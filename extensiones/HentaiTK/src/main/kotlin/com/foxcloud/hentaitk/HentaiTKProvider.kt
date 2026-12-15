@@ -84,7 +84,7 @@ class HentaiTKProvider : MainAPI() {
             "(KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36"
 
         const val REINTENTOS = 3
-        const val TOTAL_MS = 25_000L
+        const val TOTAL_MS = 45_000L
 
         /** Tope de pestañas de servidor que se recorren por ficha. */
         const val MAX_PESTANAS = 12
@@ -235,8 +235,11 @@ class HentaiTKProvider : MainAPI() {
      * de la pestaña 1 y cada ?tape=N sirve un reproductor distinto (en Kyonyuu
      * Princess Saimin son 5: streamcash, lplaygo, bysebuho, playmogo y
      * morencius). La paginacion .post-tape del HTML dice cuantas hay cuando
-     * aparece; si no aparece se sondean igualmente las siguientes hasta que dos
-     * seguidas no aporten nada nuevo.
+     * aparece; si no, se prueban PESTANAS_MINIMAS.
+     *
+     * Las pestañas se piden EN PARALELO: en serie eran 6 paginas de 210 KB y la
+     * espera se notaba. Una pestaña que vuelve sin servidores se reintenta una
+     * vez, porque la cache del sitio a veces devuelve la pagina de busqueda.
      */
     private fun pestanas(doc: Document): Int {
         val maximo = Regex("""[?&]tape=(\d+)""").findAll(doc.html())
@@ -254,6 +257,20 @@ class HentaiTKProvider : MainAPI() {
         return salida.size - antes
     }
 
+    private suspend fun servidoresDePestana(data: String, numero: Int): List<String> {
+        val separador = if (data.contains("?")) "&" else "?"
+        val destino = "$data${separador}tape=$numero"
+        repeat(2) {
+            val doc = documento(destino)
+            if (doc != null) {
+                val hallados = mutableSetOf<String>()
+                servidoresDe(doc, hallados)
+                if (hallados.isNotEmpty()) return hallados.toList()
+            }
+        }
+        return emptyList()
+    }
+
     override suspend fun loadLinks(
         data: String,
         isCasting: Boolean,
@@ -265,16 +282,13 @@ class HentaiTKProvider : MainAPI() {
         val embeds = linkedSetOf<String>()
         servidoresDe(doc, embeds)
 
-        val declaradas = pestanas(doc)
-        val tope = maxOf(declaradas, PESTANAS_MINIMAS)
-        val separador = if (data.contains("?")) "&" else "?"
-        var vacias = 0
-        var n = 2
-        while (n <= tope && vacias < 2) {
-            val siguiente = documento("$data${separador}tape=$n")
-            val nuevos = siguiente?.let { servidoresDe(it, embeds) } ?: 0
-            vacias = if (nuevos == 0) vacias + 1 else 0
-            n++
+        val total = maxOf(pestanas(doc), PESTANAS_MINIMAS)
+        if (total > 1) {
+            val resto = coroutineScope {
+                (2..total).map { numero -> async { servidoresDePestana(data, numero) } }
+                    .flatMap { it.await() }
+            }
+            embeds.addAll(resto)
         }
 
         if (embeds.isEmpty()) return false
