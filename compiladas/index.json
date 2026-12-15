@@ -1,6 +1,6 @@
 {
   "repo": "https://github.com/harley654321/cloudstream-extensiones",
-  "generado": "2026-12-14T03:08:08Z",
+  "generado": "2026-12-15T07:13:01Z",
   "api": "CloudStream 4.9.1",
   "total": 12,
   "extensiones": [
@@ -99,7 +99,7 @@
     {
       "nombre": "HentaiLA",
       "interno": "HentaiLA",
-      "version": 1,
+      "version": 2,
       "status": 1,
       "autores": [
         "harley654321"
@@ -109,14 +109,14 @@
       "tipos": [
         "NSFW"
       ],
-      "bytes": 19480,
-      "hash": "sha256-649ee225935de7f698bdcfda39ebaaed3b3c65aacdf4c33d2384ba13506a33af",
-      "url": "https://raw.githubusercontent.com/harley654321/cloudstream-extensiones/main/compiladas/HentaiLA-v1.cs3"
+      "bytes": 19485,
+      "hash": "sha256-ebe8bece31a05462aef6d234a6c8156e5e49e4017226f27b70bb7eac9063b511",
+      "url": "https://raw.githubusercontent.com/harley654321/cloudstream-extensiones/main/compiladas/HentaiLA-v2.cs3"
     },
     {
       "nombre": "HentaiTK",
       "interno": "HentaiTK",
-      "version": 1,
+      "version": 2,
       "status": 1,
       "autores": [
         "harley654321"
@@ -126,9 +126,9 @@
       "tipos": [
         "NSFW"
       ],
-      "bytes": 17445,
-      "hash": "sha256-7f7420d08e531958b14a1c4d2123557aec42436ea193739cd2efa667ffdb014c",
-      "url": "https://raw.githubusercontent.com/harley654321/cloudstream-extensiones/main/compiladas/HentaiTK-v1.cs3"
+      "bytes": 18117,
+      "hash": "sha256-2f3fdb5018a237680564023fd31251e4afc27401473d54dac6791aa4b48c2ea0",
+      "url": "https://raw.githubusercontent.com/harley654321/cloudstream-extensiones/main/compiladas/HentaiTK-v2.cs3"
     },
     {
       "nombre": "Monoschinos",

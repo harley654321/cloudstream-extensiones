@@ -102,10 +102,10 @@
     "name": "FoxResolvedores"
   },
   {
-    "fileHash": "sha256-649ee225935de7f698bdcfda39ebaaed3b3c65aacdf4c33d2384ba13506a33af",
+    "fileHash": "sha256-ebe8bece31a05462aef6d234a6c8156e5e49e4017226f27b70bb7eac9063b511",
     "apiVersion": 1,
     "repositoryUrl": "https://github.com/harley654321/cloudstream-extensiones",
-    "fileSize": 19480,
+    "fileSize": 19485,
     "status": 1,
     "language": "es",
     "authors": [
@@ -114,17 +114,17 @@
     "tvTypes": [
       "NSFW"
     ],
-    "version": 1,
+    "version": 2,
     "internalName": "HentaiLA",
     "description": "HentaiLA: catalogo de hentai en espanol con paginacion real, generos, buscador, fichas con episodios y reproductor propio en HLS",
-    "url": "https://raw.githubusercontent.com/harley654321/cloudstream-extensiones/main/compiladas/HentaiLA-v1.cs3",
+    "url": "https://raw.githubusercontent.com/harley654321/cloudstream-extensiones/main/compiladas/HentaiLA-v2.cs3",
     "name": "HentaiLA"
   },
   {
-    "fileHash": "sha256-7f7420d08e531958b14a1c4d2123557aec42436ea193739cd2efa667ffdb014c",
+    "fileHash": "sha256-2f3fdb5018a237680564023fd31251e4afc27401473d54dac6791aa4b48c2ea0",
     "apiVersion": 1,
     "repositoryUrl": "https://github.com/harley654321/cloudstream-extensiones",
-    "fileSize": 17445,
+    "fileSize": 18117,
     "status": 1,
     "language": "es",
     "authors": [
@@ -133,10 +133,10 @@
     "tvTypes": [
       "NSFW"
     ],
-    "version": 1,
+    "version": 2,
     "internalName": "HentaiTK",
     "description": "HentaiTK: hentai subtitulado al espanol con catalogo paginado, estrenos por ano, generos, buscador y reproductor Vidara",
-    "url": "https://raw.githubusercontent.com/harley654321/cloudstream-extensiones/main/compiladas/HentaiTK-v1.cs3",
+    "url": "https://raw.githubusercontent.com/harley654321/cloudstream-extensiones/main/compiladas/HentaiTK-v2.cs3",
     "name": "HentaiTK"
   },
   {

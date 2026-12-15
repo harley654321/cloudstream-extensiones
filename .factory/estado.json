@@ -41,12 +41,12 @@
       "hash": "87ee0cae3cf8981d50f7ebba08a2fa25caf95066ef392d95e264af1bff24d7fb"
     },
     "HentaiLA": {
-      "version": 1,
-      "hash": "4db8f4d77dcec74bfd69392fa5de0a63e69148dfc9565818d2b11e5bd7264424"
+      "version": 2,
+      "hash": "a22e4655f2b76fbae704322bb9ba3cb812a164050563903c6250fc76ea96687c"
     },
     "HentaiTK": {
-      "version": 1,
-      "hash": "b65b183fdbea2a228b5eab088107f8b931fda3bd6ea315fe989cd76e1d74d18a"
+      "version": 2,
+      "hash": "24a3368a054b812dd98071cfae64381fc662bb241244d7400255e921b3141888"
     }
   }
 }

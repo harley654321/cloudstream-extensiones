@@ -1,4 +1,4 @@
-version = 1
+version = 2
 cloudstream {
     description = "HentaiLA: catalogo de hentai en espanol con paginacion real, generos, buscador, fichas con episodios y reproductor propio en HLS"
     authors = listOf("harley654321")
