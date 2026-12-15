@@ -82,10 +82,10 @@
     "name": "DonghuaLife"
   },
   {
-    "fileHash": "sha256-a5b6aa5cf6f020978c68a9706ffd0d60f9e7f213005d3a80aee799c73c61e00f",
+    "fileHash": "sha256-749d4af45eb67e4ff707ed46cf1bb4458033ccdbd714b772ce34752bef2c623a",
     "apiVersion": 1,
     "repositoryUrl": "https://github.com/harley654321/cloudstream-extensiones",
-    "fileSize": 33178,
+    "fileSize": 33206,
     "status": 1,
     "language": "es",
     "authors": [
@@ -95,10 +95,10 @@
       "Movie",
       "TvSeries"
     ],
-    "version": 15,
+    "version": 16,
     "internalName": "FoxResolvedores",
     "description": "Fox Resolvedores: reproductores que CloudStream no trae de serie (Uqload .vc y la familia Byse). Complementa a la app, no la sustituye",
-    "url": "https://raw.githubusercontent.com/harley654321/cloudstream-extensiones/main/compiladas/FoxResolvedores-v15.cs3",
+    "url": "https://raw.githubusercontent.com/harley654321/cloudstream-extensiones/main/compiladas/FoxResolvedores-v16.cs3",
     "name": "FoxResolvedores"
   },
   {
@@ -121,10 +121,10 @@
     "name": "HentaiLA"
   },
   {
-    "fileHash": "sha256-aebf69326a2cd8927821dba5d69224789c8a701240ede31fe0d1fc1ad14b6930",
+    "fileHash": "sha256-0cdcb23625c5da09925c968b0bd606dba3731b1b5ad4e6b185e0fd3663a531c9",
     "apiVersion": 1,
     "repositoryUrl": "https://github.com/harley654321/cloudstream-extensiones",
-    "fileSize": 19432,
+    "fileSize": 21120,
     "status": 1,
     "language": "es",
     "authors": [
@@ -133,10 +133,10 @@
     "tvTypes": [
       "NSFW"
     ],
-    "version": 3,
+    "version": 4,
     "internalName": "HentaiTK",
     "description": "HentaiTK: hentai subtitulado al espanol con catalogo paginado, estrenos por ano, generos, buscador y reproductor Vidara",
-    "url": "https://raw.githubusercontent.com/harley654321/cloudstream-extensiones/main/compiladas/HentaiTK-v3.cs3",
+    "url": "https://raw.githubusercontent.com/harley654321/cloudstream-extensiones/main/compiladas/HentaiTK-v4.cs3",
     "name": "HentaiTK"
   },
   {

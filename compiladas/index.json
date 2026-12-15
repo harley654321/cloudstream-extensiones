@@ -1,6 +1,6 @@
 {
   "repo": "https://github.com/harley654321/cloudstream-extensiones",
-  "generado": "2026-12-15T07:22:25Z",
+  "generado": "2026-12-15T07:41:26Z",
   "api": "CloudStream 4.9.1",
   "total": 12,
   "extensiones": [
@@ -81,7 +81,7 @@
     {
       "nombre": "FoxResolvedores",
       "interno": "FoxResolvedores",
-      "version": 15,
+      "version": 16,
       "status": 1,
       "autores": [
         "harley654321"
@@ -92,9 +92,9 @@
         "Movie",
         "TvSeries"
       ],
-      "bytes": 33178,
-      "hash": "sha256-a5b6aa5cf6f020978c68a9706ffd0d60f9e7f213005d3a80aee799c73c61e00f",
-      "url": "https://raw.githubusercontent.com/harley654321/cloudstream-extensiones/main/compiladas/FoxResolvedores-v15.cs3"
+      "bytes": 33206,
+      "hash": "sha256-749d4af45eb67e4ff707ed46cf1bb4458033ccdbd714b772ce34752bef2c623a",
+      "url": "https://raw.githubusercontent.com/harley654321/cloudstream-extensiones/main/compiladas/FoxResolvedores-v16.cs3"
     },
     {
       "nombre": "HentaiLA",
@@ -116,7 +116,7 @@
     {
       "nombre": "HentaiTK",
       "interno": "HentaiTK",
-      "version": 3,
+      "version": 4,
       "status": 1,
       "autores": [
         "harley654321"
@@ -126,9 +126,9 @@
       "tipos": [
         "NSFW"
       ],
-      "bytes": 19432,
-      "hash": "sha256-aebf69326a2cd8927821dba5d69224789c8a701240ede31fe0d1fc1ad14b6930",
-      "url": "https://raw.githubusercontent.com/harley654321/cloudstream-extensiones/main/compiladas/HentaiTK-v3.cs3"
+      "bytes": 21120,
+      "hash": "sha256-0cdcb23625c5da09925c968b0bd606dba3731b1b5ad4e6b185e0fd3663a531c9",
+      "url": "https://raw.githubusercontent.com/harley654321/cloudstream-extensiones/main/compiladas/HentaiTK-v4.cs3"
     },
     {
       "nombre": "Monoschinos",

@@ -1,4 +1,4 @@
-version = 3
+version = 4
 cloudstream {
     description = "HentaiTK: hentai subtitulado al espanol con catalogo paginado, estrenos por ano, generos, buscador y reproductor Vidara"
     authors = listOf("harley654321")
