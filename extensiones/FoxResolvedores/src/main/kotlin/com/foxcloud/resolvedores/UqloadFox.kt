@@ -15,7 +15,7 @@ import com.lagradost.cloudstream3.utils.newExtractorLink
  * se descomprime y se toma la pista HLS o el mp4.
  */
 class UqloadFox : ExtractorApi() {
-    override val name = "Fox Uqload"
+    override val name = "Uqload Fox"
     override val mainUrl = "https://uqload.vc"
     override val requiresReferer = true
 

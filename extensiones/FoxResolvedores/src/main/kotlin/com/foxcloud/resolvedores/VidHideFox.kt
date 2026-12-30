@@ -22,7 +22,7 @@ import com.lagradost.cloudstream3.utils.newExtractorLink
  * manda el propio host del embed.
  */
 class VidHideFox(private val dominio: String = "https://morencius.com") : ExtractorApi() {
-    override val name = "Fox VidHide"
+    override val name = "VidHide Fox"
     override val mainUrl = dominio
     override val requiresReferer = true
 

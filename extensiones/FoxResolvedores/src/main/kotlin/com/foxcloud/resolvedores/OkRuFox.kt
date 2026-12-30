@@ -20,7 +20,7 @@ import com.lagradost.cloudstream3.utils.newExtractorLink
  * No hay que mandar Referer especial: ok.ru abre el embed desde cualquier sitio.
  */
 class OkRuFox : ExtractorApi() {
-    override val name = "Fox OK.ru"
+    override val name = "OK.ru Fox"
     override val mainUrl = "https://ok.ru"
     override val requiresReferer = false
 

@@ -24,7 +24,7 @@ import org.json.JSONObject
  * asi que el referer que llega desde la extension es obligatorio.
  */
 class ByseFox(private val dominio: String = "https://bysekoze.com") : ExtractorApi() {
-    override val name = "Fox Byse"
+    override val name = "Byse Fox"
     override val mainUrl = dominio
     override val requiresReferer = true
 

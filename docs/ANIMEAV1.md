@@ -49,3 +49,11 @@ Cada episodio tiene un reproductor propio y mirrors. En `loadLinks`:
 - Portada, busqueda (`naruto` -> 19 resultados), ficha, episodios y HLS probados
   contra el sitio en vivo el 2026-11-10.
 - Compilado y publicado por la fabrica en Actions.
+
+## El HLS propio ya no se ofrece a ciegas
+
+`player.zilla-networks.com/m3u8/<hash>` responde 200, pero sus segmentos
+(`/segs/<hash>/000.html`) responden **403** desde fuera del navegador, con
+cualquier User-Agent y cualquier Referer. Por eso la fuente "SUB AnimeAV1 HLS"
+daba error nada mas elegirla: ahora `hlsVivo()` comprueba el manifiesto y su
+primer segmento antes de ofrecerla, y si no se puede reproducir no se muestra.

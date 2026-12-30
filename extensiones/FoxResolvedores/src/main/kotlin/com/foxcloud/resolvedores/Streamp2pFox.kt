@@ -22,7 +22,7 @@ import org.json.JSONObject
  */
 class Streamp2pFox(private val dominio: String = "https://tiodonghua.playerp2p.online") :
     ExtractorApi() {
-    override val name = "Fox Streamp2p"
+    override val name = "Streamp2p Fox"
     override val mainUrl = dominio
     override val requiresReferer = false
 

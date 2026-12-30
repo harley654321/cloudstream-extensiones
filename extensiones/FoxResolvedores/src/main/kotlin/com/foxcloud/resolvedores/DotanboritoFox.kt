@@ -18,7 +18,7 @@ import com.lagradost.cloudstream3.utils.newExtractorLink
  */
 class DotanboritoFox(private val dominio: String = "https://cdn.dotanborito.net") :
     ExtractorApi() {
-    override val name = "Fox Dotanborito"
+    override val name = "Dotanborito Fox"
     override val mainUrl = dominio
     override val requiresReferer = true
 

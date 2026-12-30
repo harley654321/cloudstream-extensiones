@@ -23,7 +23,7 @@ import com.lagradost.cloudstream3.utils.newExtractorLink
  * No hace falta Resolvedor externo ni descifrado: es HTML normal.
  */
 class RumbleFox : ExtractorApi() {
-    override val name = "Fox Rumble"
+    override val name = "Rumble Fox"
     override val mainUrl = "https://rumble.com"
     override val requiresReferer = false
 

@@ -262,6 +262,16 @@ class AnimeAV1Provider : MainAPI() {
 
     // ---------------------------------------------------------------- enlaces
 
+    /** Comprueba manifiesto y primer segmento antes de ofrecer el HLS propio. */
+    private suspend fun hlsVivo(hls: String): Boolean {
+        val texto = runCatching { app.get(hls, referer = mainUrl).text }.getOrNull() ?: return false
+        if (!texto.contains("#EXTM3U")) return false
+        val primero = texto.lineSequence().map { it.trim() }
+            .firstOrNull { it.startsWith("http") } ?: return true
+        val codigo = runCatching { app.get(primero, referer = mainUrl).code }.getOrNull() ?: return false
+        return codigo in 200..299
+    }
+
     override suspend fun loadLinks(
         data: String,
         isCasting: Boolean,
@@ -276,7 +286,11 @@ class AnimeAV1Provider : MainAPI() {
             ?.takeIf { it.isNotBlank() }
             ?.let { play ->
                 val hls = play.replace("/play/", "/m3u8/")
-                if (emitidos.add(hls)) {
+                // El HLS propio solo se ofrece si de verdad se puede reproducir:
+                // desde fuera del navegador sus segmentos .html responden 403, y
+                // ofrecerlo igualmente hacia que la app mostrara una fuente que
+                // nada mas elegirla daba error.
+                if (hlsVivo(hls) && emitidos.add(hls)) {
                     callback(
                         newExtractorLink(
                             source = this.name,

@@ -17,7 +17,7 @@ import com.lagradost.cloudstream3.utils.newExtractorLink
  * desempaqueta, se saca el master.m3u8 firmado y se entrega.
  */
 class LplaygoFox(private val dominio: String = "https://lplaygo.com") : ExtractorApi() {
-    override val name = "Fox Lplaygo"
+    override val name = "Lplaygo Fox"
     override val mainUrl = dominio
     override val requiresReferer = true
 
