@@ -33,5 +33,8 @@ class FoxResolvedoresPlugin : BasePlugin() {
         registerExtractorAPI(DotanboritoFox())
         // Lplaygo: servidor de HentaiTK. Es LuluStream con la fuente empaquetada.
         registerExtractorAPI(LplaygoFox())
+        // Voe: el nativo devuelve un 720p sin audio. Aqui se descifra el JSON
+        // del embed y se entrega el master.m3u8 con su audio.
+        registerExtractorAPI(VoeFox("https://voe.sx"))
     }
 }
