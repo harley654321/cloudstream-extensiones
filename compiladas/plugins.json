@@ -82,10 +82,10 @@
     "name": "DonghuaLife"
   },
   {
-    "fileHash": "sha256-7bb30c13b17e435f37c26557b34d1441e663a1a39c8aa1de3a6140272c6d1aff",
+    "fileHash": "sha256-325ec3a5f95cc7cc012c8f32018e1429454a4d0a46a2165fb33a05371d36e2be",
     "apiVersion": 1,
     "repositoryUrl": "https://github.com/harley654321/cloudstream-extensiones",
-    "fileSize": 38127,
+    "fileSize": 39720,
     "status": 1,
     "language": "es",
     "authors": [
@@ -95,10 +95,10 @@
       "Movie",
       "TvSeries"
     ],
-    "version": 17,
+    "version": 18,
     "internalName": "FoxResolvedores",
     "description": "Fox Resolvedores: reproductores que CloudStream no trae de serie (Uqload .vc y la familia Byse). Complementa a la app, no la sustituye",
-    "url": "https://raw.githubusercontent.com/harley654321/cloudstream-extensiones/main/compiladas/FoxResolvedores-v17.cs3",
+    "url": "https://raw.githubusercontent.com/harley654321/cloudstream-extensiones/main/compiladas/FoxResolvedores-v18.cs3",
     "name": "FoxResolvedores"
   },
   {

@@ -1,6 +1,6 @@
 {
   "repo": "https://github.com/harley654321/cloudstream-extensiones",
-  "generado": "2026-12-30T19:51:00Z",
+  "generado": "2026-12-30T19:57:48Z",
   "api": "CloudStream 4.9.1",
   "total": 12,
   "extensiones": [
@@ -81,7 +81,7 @@
     {
       "nombre": "FoxResolvedores",
       "interno": "FoxResolvedores",
-      "version": 17,
+      "version": 18,
       "status": 1,
       "autores": [
         "harley654321"
@@ -92,9 +92,9 @@
         "Movie",
         "TvSeries"
       ],
-      "bytes": 38127,
-      "hash": "sha256-7bb30c13b17e435f37c26557b34d1441e663a1a39c8aa1de3a6140272c6d1aff",
-      "url": "https://raw.githubusercontent.com/harley654321/cloudstream-extensiones/main/compiladas/FoxResolvedores-v17.cs3"
+      "bytes": 39720,
+      "hash": "sha256-325ec3a5f95cc7cc012c8f32018e1429454a4d0a46a2165fb33a05371d36e2be",
+      "url": "https://raw.githubusercontent.com/harley654321/cloudstream-extensiones/main/compiladas/FoxResolvedores-v18.cs3"
     },
     {
       "nombre": "HentaiLA",

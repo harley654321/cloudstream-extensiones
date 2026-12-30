@@ -36,5 +36,8 @@ class FoxResolvedoresPlugin : BasePlugin() {
         // Voe: el nativo devuelve un 720p sin audio. Aqui se descifra el JSON
         // del embed y se entrega el master.m3u8 con su audio.
         registerExtractorAPI(VoeFox("https://voe.sx"))
+        // MP4Upload: el HTML del embed ya trae la direccion del video.
+        registerExtractorAPI(Mp4UploadFox("https://www.mp4upload.com"))
+        registerExtractorAPI(Mp4UploadFox("https://mp4upload.com"))
     }
 }
