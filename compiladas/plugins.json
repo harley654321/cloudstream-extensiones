@@ -1,9 +1,9 @@
 [
   {
-    "fileHash": "sha256-fd4e9b0b372f49fad5b8151b1fda8b55dbb2f88631c925612c5db305b81de6fc",
+    "fileHash": "sha256-a0fade346da0634657188dcbd8518bc23934145f29922d978c6d75dcd377c1eb",
     "apiVersion": 1,
     "repositoryUrl": "https://github.com/harley654321/cloudstream-extensiones",
-    "fileSize": 29369,
+    "fileSize": 30930,
     "status": 1,
     "language": "es",
     "authors": [
@@ -14,10 +14,10 @@
       "AnimeMovie",
       "OVA"
     ],
-    "version": 15,
+    "version": 16,
     "internalName": "AnimeAV1",
     "description": "AnimeAV1: catalogo de anime en espanol. Recientes, agregados, populares, mejor puntuados, en emision y peliculas",
-    "url": "https://raw.githubusercontent.com/harley654321/cloudstream-extensiones/main/compiladas/AnimeAV1-v15.cs3",
+    "url": "https://raw.githubusercontent.com/harley654321/cloudstream-extensiones/main/compiladas/AnimeAV1-v16.cs3",
     "name": "AnimeAV1"
   },
   {
@@ -82,10 +82,10 @@
     "name": "DonghuaLife"
   },
   {
-    "fileHash": "sha256-749d4af45eb67e4ff707ed46cf1bb4458033ccdbd714b772ce34752bef2c623a",
+    "fileHash": "sha256-7bb30c13b17e435f37c26557b34d1441e663a1a39c8aa1de3a6140272c6d1aff",
     "apiVersion": 1,
     "repositoryUrl": "https://github.com/harley654321/cloudstream-extensiones",
-    "fileSize": 33206,
+    "fileSize": 38127,
     "status": 1,
     "language": "es",
     "authors": [
@@ -95,10 +95,10 @@
       "Movie",
       "TvSeries"
     ],
-    "version": 16,
+    "version": 17,
     "internalName": "FoxResolvedores",
     "description": "Fox Resolvedores: reproductores que CloudStream no trae de serie (Uqload .vc y la familia Byse). Complementa a la app, no la sustituye",
-    "url": "https://raw.githubusercontent.com/harley654321/cloudstream-extensiones/main/compiladas/FoxResolvedores-v16.cs3",
+    "url": "https://raw.githubusercontent.com/harley654321/cloudstream-extensiones/main/compiladas/FoxResolvedores-v17.cs3",
     "name": "FoxResolvedores"
   },
   {
